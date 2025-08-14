@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INTERIORS NATION - Transforming Spaces, Inspiring Lives</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Mobile-First Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: linear-gradient(135deg, black, black );
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            padding: 0.8rem 0;
+            transition: all 0.3s ease;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .mobile-menu {
+            display: block;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background: rgba(26, 26, 46, 0.98);
+            flex-direction: column;
+            padding: 1rem 0;
+        }
+
+        .nav-links.active {
+            display: flex;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 1rem 2rem;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd900;
+        }
+
+        /* Mobile-First Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.8), rgba(40, 40, 70, 0.8)), 
+                        url('https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            padding: 1rem;
+        }
+
+        .hero-content {
+            max-width: 90%;
+            padding: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #FFD700, #FFA500, #FF6B6B);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(135deg,  #fcd70a, #FFA500);
+            color: #1a1a2e;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(252, 222, 57, 0.3);
+            font-size: 0.9rem;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(252, 224, 68, 0.4);
+        }
+
+        /* Mobile-First Services Section */
+        .services {
+            padding: 3rem 1rem;
+            background: linear-gradient(135deg,#1a1a2e);
+        }
+
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg,  #fefeff, #eceef3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            padding: 0 1rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        .service-card {
+            background: rgb(252, 230, 134);
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .service-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+            color: #1a1a2e;
+        }
+
+        .service-card ul {
+            margin-top: 1rem;
+            padding-left: 1rem;
+        }
+
+        .service-card li {
+            margin-bottom: 0.5rem;
+            color: #666;
+        }
+
+        /* Mobile-First Portfolio Section */
+        .portfolio {
+            padding: 3rem 1rem;
+            background: #1a1a2e;
+            color: #f00b0bfb;
+        }
+        
+        .portfolio-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 0.8rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            padding: 0 1rem;
+        }
+.portfolio .section-title {
+    background: linear-gradient(135deg, #FFD700, #FFA500); /* new gradient */
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+        .tab-button {
+            padding: 8px 16px;
+            background: transparent;
+            color: rgba(250, 232, 128, 0.911);
+            border: 2px solid #ffe600;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .tab-button.active, .tab-button:hover {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: #1a1a2e;
+            font-weight: bold;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        .portfolio-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .portfolio-item:hover {
+            transform: scale(1.02);
+        }
+
+        .portfolio-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(transparent 50%, rgba(250, 215, 20, 0.993));
+            transition: all 0.3s ease;
+        }
+
+        .portfolio-item:hover::before {
+            background: linear-gradient(transparent 30%, rgb(252, 219, 34));
+        }
+
+        .portfolio-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 1.5rem;
+            color: white;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+        }
+
+        .portfolio-item:hover .portfolio-content {
+            transform: translateY(0);
+        }
+
+        .portfolio-content h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .portfolio-content p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Portfolio Images */
+        .portfolio-item:nth-child(1) {
+            background-image: url('https://images.unsplash.com/photo-1556020685-ae41abfc9365?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');
+        }
+
+        .portfolio-item:nth-child(2) {
+            background-image: url('https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');
+        }
+
+        .portfolio-item:nth-child(3) {
+            background-image: url('https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');
+        }
+
+        .portfolio-item:nth-child(4) {
+            background-image: url('https://images.unsplash.com/photo-1540932239986-30128078f3c5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');
+        }
+
+        .portfolio-item:nth-child(5) {
+            background-image: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');
+        }
+
+        .portfolio-item:nth-child(6) {
+            background-image: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');
+        }
+
+        /* Mobile-First Features Section */
+        .features {
+            padding: 3rem 1rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .feature-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.2);
+        }
+
+        .feature-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #FFD700;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-item h3 {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-item p {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        
+
+        /* Mobile-First Contact Section */
+        .contact {
+            padding: 3rem 1rem;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .contact-info {
+            background: white;
+            padding: 2rem 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+
+        .contact-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            color: #1a1a2e;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .contact-item h4 {
+            font-size: 1rem;
+            margin-bottom: 0.3rem;
+            color: #1a1a2e;
+        }
+
+        .contact-item p {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        /* Mobile WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            width: 50px;
+            height: 50px;
+            bottom: 20px;
+            right: 20px;
+            background: #25d366;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            font-size: 20px;
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 28px rgba(37, 211, 102, 0.4);
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a2e;
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+        }
+
+        .footer-content {
+            max-width: 100%;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .footer-links a:hover {
+            color: #FFD700;
+        }
+
+        footer p {
+            font-size: 0.8rem;
+            opacity: 0.8;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(37, 211, 102, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+            }
+        }
+
+        /* Tablet Responsive */
+        @media (min-width: 768px) {
+            .logo {
+                font-size: 1.5rem;
+            }
+
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 2rem;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .contact-content {
+                grid-template-columns: 1fr 1fr;
+                gap: 3rem;
+            }
+
+            .features-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .services, .portfolio, .features, .contact {
+                padding: 4rem 2rem;
+            }
+
+            .whatsapp-float {
+                width: 60px;
+                height: 60px;
+                bottom: 30px;
+                right: 30px;
+                font-size: 24px;
+            }
+        }
+
+        /* Desktop Responsive */
+        @media (min-width: 1024px) {
+            .container {
+                max-width: 1200px;
+            }
+
+            .mobile-menu {
+                display: none;
+            }
+
+            .nav-links {
+                display: flex;
+                position: static;
+                background: none;
+                flex-direction: row;
+                padding: 0;
+                gap: 2rem;
+            }
+
+            .nav-links a {
+                padding: 0;
+                border: none;
+                position: relative;
+            }
+
+            .nav-links a::after {
+                content: '';
+                position: absolute;
+                bottom: -5px;
+                left: 0;
+                width: 0;
+                height: 2px;
+                background: linear-gradient(135deg, #FFD700, #FFA500);
+                transition: width 0.3s ease;
+            }
+
+            .nav-links a:hover::after {
+                width: 100%;
+            }
+
+            .nav-links a:hover {
+                background: none;
+                transform: translateY(-2px);
+            }
+
+            .logo {
+                font-size: 1.8rem;
+            }
+
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .portfolio-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .services, .portfolio, .features, .contact {
+                padding: 5rem 2rem;
+            }
+        }
+
+        /* Additional Mobile Optimizations */
+        .service-card ul {
+            font-size: 0.9rem;
+        }
+
+        .hero-content h1 {
+            word-break: break-word;
+        }
+
+        /* Touch-friendly buttons */
+        .tab-button, .cta-button {
+            min-height: 44px;
+            min-width: 44px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+    <nav>
+    <div class="logo" style="display: flex; align-items: center; gap: 10px;">
+        <img src="photos/logo.jpg" alt="Interiors Nation Logo" style="height: 30px; width: auto;">
+        <img src="photos/title.jpg" alt="Interiors Nation Logo" style="height: 30px; width: auto;">
+        <span></span>
+                
+    </div>
+    <button class="mobile-menu" onclick="toggleMenu()">☰</button>
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#home" onclick="closeMenu()">Home</a></li>
+        <li><a href="#about" onclick="closeMenu()">About</a></li>
+        <li><a href="#portfolio" onclick="closeMenu()">Portfolio</a></li>
+        <li><a href="#services" onclick="closeMenu()">Services</a></li>
+        <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
+    </ul>
+</nav>
+
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Transform Your Space Into Art</h1>
+            <p>Premium Interior Design Solutions for Modern Living. We create stunning residential and commercial spaces that reflect your personality and exceed your expectations.</p>
+            <a href="#contact" class="cta-button">Start Your Project Today</a>
+        </div>
+    </section>
+
+    
+    
+      <!-- About Us Section -->
+    <section id="about-us" class="about-us" style="background: linear-gradient(135deg, #1a1a2e, #2a2a4e); color: white; padding: 3rem 1rem;">
+        <div class="container">
+            <h2 class="section-title" style="background: linear-gradient(135deg, #FFD700, #FFA500); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-align:center;">
+                About Us
+            </h2>
+            <div style="max-width: 900px; margin: 0 auto; line-height: 1.8; font-size: 1rem; text-align: justify;">
+                <p>In the bustling metropolis cities of Riyadh, Dubai, and Bangalore, where innovation meets luxury design and cannot be hurdled, enters the realm of Professional Interior fit-out companies — who engage in a transformative process that turns empty spaces into inspiring lives and activity.</p>
+
+                <p>At <strong>INTERIORS NATION</strong>, we specialize in making use of innovative fit-out to elevate your surroundings and bring your vision to life. Now you might be wondering what exactly is fit-out work and who are the best fit-out contractors. Simply put — fit-out services enhance interior spaces to make them functional, aesthetically pleasing, and reflective of your unique style and ideas. From commercial offices to residential properties, fit-out services consist of everything from layout, design, and furniture selection to lighting, flooring, and decor.</p>
+
+                <h3 style="margin-top: 2rem; color: #FFD700;">Interior Fit Out Contractor</h3>
+                <p>We at <strong>INTERIORS NATION</strong> are your partners in this journey of transformation. We bring together a team of skilled designers, architects, technicians, and craftsmen who collaborate seamlessly to deliver exceptional results. From conceptualization to execution, we handle every aspect of the project with care and values, ensuring that your dream becomes reality.</p>
+
+                <p>So, what does a fit-out contractor do? We are the masterminds behind the scenes, structuring the entire process from start to finish. From understanding your requirements and creating ideas & plans to sourcing materials, managing construction, and ensuring quality control — we take care of it all, leaving you stress-free regarding the design and fit-out works of your space.</p>
+
+                <p>When it comes to transforming interior spaces into vibrant, functional environments that reflect your dreams and values, <strong>INTERIORS NATION</strong> stands out as one of the premier fit-out contractors. With a commitment to excellence and a team of skilled professionals, we bring your ideas to life, creating customized interiors that elevate your home or business.</p>
+
+
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="portfolio">
+        <div class="container">
+            <h2 class="section-title">Our Portfolio</h2>
+            <div class="portfolio-tabs">
+                <button class="tab-button active">All Projects</button>
+                <button class="tab-button">Residential</button>
+                <button class="tab-button">Commercial</button>
+                <button class="tab-button">3D Designs</button>
+            </div>
+            <div class="portfolio-grid">
+                <div class="portfolio-item">
+                    <div class="portfolio-content">
+                        <h3>Luxury Living Room</h3>
+                        <p>Modern residential design with premium finishes and contemporary lighting solutions.</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <div class="portfolio-content">
+                        <h3>Corporate Office</h3>
+                        <p>Professional commercial space designed for productivity and client impression.</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <div class="portfolio-content">
+                        <h3>Designer Kitchen</h3>
+                        <p>Custom modular kitchen with integrated appliances and smart storage solutions.</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <div class="portfolio-content">
+                        <h3>Master Bedroom Suite</h3>
+                        <p>Elegant bedroom design with walk-in wardrobe and ensuite bathroom.</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <div class="portfolio-content">
+                        <h3>Restaurant Interior</h3>
+                        <p>Vibrant commercial dining space with custom lighting and seating arrangements.</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <div class="portfolio-content">
+                        <h3>3D Visualization</h3>
+                        <p>Photorealistic 3D rendering showcasing the complete design before implementation.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2 class="section-title">Our Expert Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🏠</div>
+                    <h3>Residential Design</h3>
+                    <p>Transform your home into a personalized sanctuary with our comprehensive residential interior design services.</p>
+                    <ul>
+                        <li>Living Room Design</li>
+                        <li>Bedroom Styling</li>
+                        <li>Kitchen Makeovers</li>
+                        <li>Complete Home Renovation</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🏢</div>
+                    <h3>Commercial Projects</h3>
+                    <p>Elevate your business environment with professional commercial interior design that enhances productivity.</p>
+                    <ul>
+                        <li>Office Spaces</li>
+                        <li>Retail Stores</li>
+                        <li>Restaurants & Cafes</li>
+                        <li>Hotels & Hospitality</li>
+                    </ul>
+                </div>
+                 
+                
+                <div class="service-card">
+                    <div class="service-icon">📐</div>
+                    <h3>2D & 3D Designing</h3>
+                    <p>Visualize your dream space with our advanced 2D layouts and photorealistic 3D renderings.</p>
+                    <ul>
+                        <li>Floor Plan Design</li>
+                        <li>3D Visualization</li>
+                        <li>Virtual Walkthroughs</li>
+                        <li>Design Modifications</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🪟</div>
+                    <h3>Aluminum and Glass Work</h3>
+                    <p>Modern Glass partitions and Aluminum systems that add contemporary elegance to your interiors.</p>
+                    <ul>
+                        <li>Glass Partitions</li>
+                        <li>Curtain Wall System</li>
+                        <li>Aluminum Doors and Windows</li>
+                        <li>ACP Cladding</li>
+                        
+                    </ul>
+                </div>
+                 
+                <div class="service-card">
+                    <div class="service-icon">🪵</div>
+                    <h3>Woodwork & Carpentry</h3>
+                    <p>Custom wooden furniture and carpentry solutions crafted with precision and attention to detail.</p>
+                    <ul>
+                        <li>Custom Furniture</li>
+                        <li>Modular Kitchen</li>
+                        <li>Wardrobes & Storage</li>
+                        <li>Wooden Flooring</li>
+                    </ul>
+                </div>
+
+                 <div class="service-card">
+                    <div class="service-icon">🏗️</div>
+                    <h3>False Ceiling & Lighting</h3>
+                    <p>Stunning ceiling designs with integrated lighting solutions to enhance your space's appeal.</p>
+                    <ul>
+                        <li>Gypsum Ceilings</li>
+                        <li>LED Integration</li>
+                        <li>Acoustic Solutions</li>
+                        <li>Modern Lighting Design</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🎨</div>
+                    <h3>Paint & Color Consultation</h3>
+                    <p>Expert color selection and premium painting services to create the perfect ambiance.</p>
+                    <ul>
+                        <li>Color Psychology</li>
+                        <li>Texture Painting</li>
+                        <li>Wall Art & Murals</li>
+                        <li>Premium Paint Brands</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">🏠</div>
+                    <h3>Complete Flooring Solutions</h3>
+                    <p>Premium flooring options from marble and tiles to wooden and vinyl flooring for every space.</p>
+                    <ul>
+                        <li>Marble & Granite</li>
+                        <li>Ceramic & Vitrified Tiles</li>
+                        <li>Wooden Flooring</li>
+                        <li>Vinyl & Laminate</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="about" class="features">
+        <div class="container">
+            <h2 class="section-title">Why Choose Interiors Nation</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-number">150+</div>
+                    <h3>Projects Completed</h3>
+                    <p>Successfully delivered projects across sectors</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-number">7+</div>
+                    <h3>Years Experience</h3>
+                    <p>Decade of expertise in design and management</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-number">100%</div>
+                    <h3>Client Satisfaction</h3>
+                    <p>Committed to delivering exceptional results</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-number">24/7</div>
+                    <h3>Support Available</h3>
+                    <p>Round-the-clock assistance for your needs</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+      
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Let's Create Something Beautiful Together</h3>
+                    <p>Ready to transform your space? Contact us today for a free consultation and let our expert team bring your vision to life.</p>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div>
+                            <h4>Call Us</h4>
+                            <p>+91 96638 49250</p>
+                            <p>+966 55 786 8543</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">📧</div>
+                        <div>
+                            <h4>Email Us</h4>
+                            <p> Anees@baran.com.sa </p>
+                            <p> mail2ination@gmail.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div>
+                            <h4>Visit Our Studio</h4>
+                            <p>Design Studio & Showroom<br>Available for Consultations</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">⏰</div>
+                        <div>
+                            <h4>Working Hours</h4>
+                            <p>Sunday to Thursday - 9am - 5pm<br>
+Saturday - 9am-1pm</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-info">
+                    <h3>Our Services Include</h3>
+                    <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 1.5rem; border-radius: 15px; color: white; margin-top: 1rem;">
+                        <h4>🎨 Complete Interior Solutions</h4>
+                        <ul style="margin: 1rem 0; line-height: 1.8; font-size: 0.9rem;">
+                            <li>✨ Commercial & Residential Design</li>
+                            <li>🏗️ Turnkey Interior Fitout Projects</li>
+                            <li>🎯 2D Planning & 3D Visualization</li>
+                            <li>🪟 Aluminum Glass & Solutions</li>
+                            <li>🪵 Custom Woodwork & Furniture</li>
+                            <li>🎨 Premium Paint & Color Consultation</li>
+                            <li>🏠 False Ceiling & Lighting Design</li>
+                            <li>🏠 Complete Flooring Services</li>
+                            <li>💡 Smart Home Integration</li>
+                            <li>🔧 Project Management & Execution</li>
+                        </ul>
+                        <p style="font-size: 0.9rem;"><strong>📞 Free Consultation Available - Call Now!</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#services">Services</a>
+                <a href="#portfolio">Portfolio</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <p>&copy; 2024 INTERIORS NATION. All rights reserved. | Transforming Spaces, Creating Dreams</p>
+            <p>Premium Interior Design Services | Residential & Commercial Projects | Pan India Presence</p>
+        </div>
+    </footer>
+
+   <!-- WhatsApp Float Button -->
+<a href="https://wa.me/919663849250" target="_blank" class="whatsapp-float" title="Chat with us on WhatsApp">
+    <img src="photos/whatsapp-icon.png" alt="WhatsApp" style="width: 45px; height: 45px;">
+</a>
+
+
+    <script>
+        // Mobile menu toggle
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        function closeMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.remove('active');
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Portfolio tab functionality
+        const tabButtons = document.querySelectorAll('.tab-button');
+        const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons
+                tabButtons.forEach(btn => btn.classList.remove('active'));
+                // Add active class to clicked button
+                button.classList.add('active');
+                
+                // Add animation effect
+                portfolioItems.forEach((item, index) => {
+                    item.style.animation = 'none';
+                    setTimeout(() => {
+                       item.style.animation = `fadeInUp 0.6s ease ${index * 0.1}s both`;
+                    }, 50);
+                });
+            });
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.background = 'linear-gradient(135deg, rgba(26, 26, 46, 0.98), rgba(40, 40, 70, 0.98))';
+                header.style.boxShadow = '0 5px 30px rgba(0,0,0,0.3)';
+            } else {
+                header.style.background = 'linear-gradient(135deg, rgba(26, 26, 46, 0.95), rgba(40, 40, 70, 0.95))';
+                header.style.boxShadow = 'none';
+            }
+        });
+
+        // Add intersection observer for animation triggers
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -30px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.8s ease both';
+                }
+            });
+        }, observerOptions);
+
+        // Observe service cards and other elements
+        document.querySelectorAll('.service-card, .feature-item, .contact-item').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', (e) => {
+            const navLinks = document.getElementById('navLinks');
+            const mobileMenu = document.querySelector('.mobile-menu');
+            
+            if (!navLinks.contains(e.target) && !mobileMenu.contains(e.target)) {
+                navLinks.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
